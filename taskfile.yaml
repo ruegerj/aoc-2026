@@ -1,0 +1,19 @@
+version: "3"
+
+tasks:
+  day:create:
+    desc: Creates template files for a new AoC challenge.
+    cmds:
+      - |
+        read -p "Enter day number: " d
+        DAY=$(printf "%02d" "$d")
+
+        cp -r template "day${DAY}"
+        mv "day${DAY}/day_template.go" "day${DAY}/day${DAY}.go"
+        mv "day${DAY}/day_template_test.go" "day${DAY}/day${DAY}_test.go"
+
+        sed -i .bak -e 's/\$DAY_NR/'"$DAY"'/' "day${DAY}/day${DAY}.go"
+        sed -i .bak -e 's/\$DAY_NR/'"$DAY"'/' "day${DAY}/day${DAY}_test.go"
+
+        rm "day${DAY}"/*.bak
+        touch "data/${DAY}.txt"
