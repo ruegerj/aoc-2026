@@ -11,17 +11,7 @@ type Day01 struct{}
 
 func (d Day01) Part1(input string) *common.Solution {
 	lines := util.Lines(input)
-	counts := make(map[int]int)
-
-	for _, line := range lines {
-		num := util.MustParseInt(line)
-		count := 0
-		if prevCount, exists := counts[num]; exists {
-			count = prevCount
-		}
-		count++
-		counts[num] = count
-	}
+	counts := countOccurrences(lines)
 
 	numHeap := &numberCountHeap{mostCommon: true}
 	for num, count := range counts {
@@ -41,17 +31,7 @@ func (d Day01) Part1(input string) *common.Solution {
 
 func (d Day01) Part2(input string) *common.Solution {
 	lines := util.Lines(input)
-	counts := make(map[int]int)
-
-	for _, line := range lines {
-		num := util.MustParseInt(line)
-		count := 0
-		if prevCount, exists := counts[num]; exists {
-			count = prevCount
-		}
-		count++
-		counts[num] = count
-	}
+	counts := countOccurrences(lines)
 
 	numHeap := &numberCountHeap{mostCommon: false}
 	for num, count := range counts {
@@ -67,6 +47,20 @@ func (d Day01) Part2(input string) *common.Solution {
 	leastCommonSum := a.number * b.number * c.number
 
 	return common.NewSolution(2, leastCommonSum)
+}
+
+func countOccurrences(lines []string) map[int]int {
+	counts := make(map[int]int)
+	for _, line := range lines {
+		num := util.MustParseInt(line)
+		count := 0
+		if prevCount, exists := counts[num]; exists {
+			count = prevCount
+		}
+		count++
+		counts[num] = count
+	}
+	return counts
 }
 
 type numberCount struct {
