@@ -1,9 +1,8 @@
-# 🎄 Advent of Code 2025
+# 🎄 Advent of Code 2026
 
-Solutions for this years [Advent of Code](https://adventofcode.com/2025), implemented in GoLang.
+Solutions for this years [Advent of Code](https://adventofcode.com/2026), implemented in GoLang.
 
-- [Day 01: Secret Entrance](https://adventofcode.com/2025/day/1) ([code](https://github.com/ruegerj/aoc-2025/blob/main/day01/day01.go))
-- [Day 02: Gift Shop](https://adventofcode.com/2025/day/2) ([code](https://github.com/ruegerj/aoc-2025/blob/main/day02/day02.go))
+- [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1) ([code](https://github.com/ruegerj/aoc-2026/blob/main/day01/day01.go))
 
 ## Usage
 

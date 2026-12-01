@@ -7,16 +7,17 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ruegerj/aoc-2026/day01"
 	"github.com/ruegerj/aoc-2026/pkg/common"
 	"github.com/ruegerj/aoc-2026/pkg/util"
 )
 
 func main() {
-	fmt.Println(`	    _    ___   ____   ____   ___ ____   __		`)
-	fmt.Println(`      / \  / _ \ / ___| |___ \ / _ \___ \ / /_		`)
-	fmt.Println(`     / _ \| | | | |       __) | | | |__) | '_ \	`)
-	fmt.Println(`	 / ___ \ |_| | |___   / __/| |_| / __/| (_) |	`)
-	fmt.Println(`	/_/   \_\___/ \____| |_____|\___/_____|\___/ 	`)
+	fmt.Println(`      _    ___   ____   ____   ___ ____   __		`)
+	fmt.Println(`     / \  / _ \ / ___| |___ \ / _ \___ \ / /_		`)
+	fmt.Println(`    / _ \| | | | |       __) | | | |__) | '_ \		`)
+	fmt.Println(`   / ___ \ |_| | |___   / __/| |_| / __/| (_) |	`)
+	fmt.Println(`  /_/   \_\___/ \____| |_____|\___/_____|\___/ 	`)
 	fmt.Println("🎄 Happy Coding & festive season")
 
 	dayArg := os.Args[1]
@@ -34,7 +35,9 @@ func main() {
 		return
 	}
 
-	dayRegistry := map[int]common.Day{}
+	dayRegistry := map[int]common.Day{
+		1: day01.Day01{},
+	}
 	requestedDay, found := dayRegistry[dayNr]
 
 	if !found {
