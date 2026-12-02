@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/ruegerj/aoc-2026/day01"
+	"github.com/ruegerj/aoc-2026/day02"
 	"github.com/ruegerj/aoc-2026/pkg/common"
 	"github.com/ruegerj/aoc-2026/pkg/util"
 )
@@ -37,6 +38,7 @@ func main() {
 
 	dayRegistry := map[int]common.Day{
 		1: day01.Day01{},
+		2: day02.Day02{},
 	}
 	requestedDay, found := dayRegistry[dayNr]
 
