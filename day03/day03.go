@@ -31,8 +31,7 @@ func (d Day03) Part1(input string) *common.Solution {
 				bl := forest[i+k][j]
 				br := forest[i+k][j+k]
 
-				isSquare := tl == TREE && tr == TREE && bl == TREE && br == TREE
-				if isSquare {
+				if isSquare(tl, tr, bl, br) {
 					squareCount++
 				}
 			}
@@ -43,7 +42,27 @@ func (d Day03) Part1(input string) *common.Solution {
 }
 
 func (d Day03) Part2(input string) *common.Solution {
-	return common.NewSolution(2, -1)
+	forest := parseForest(input)
+	squareCount := 0
+	gridLen := len(forest)
+
+	for i, row := range forest {
+		for j, _ := range row {
+			for k := 1; i+k < gridLen && j+k < gridLen; k++ {
+				for deg := 0; deg < k; deg++ {
+					tl := forest[i][j+deg]
+					tr := forest[i+deg][j+k]
+					bl := forest[i+k-deg][j]
+					br := forest[i+k][j+k-deg]
+					if isSquare(tl, tr, bl, br) {
+						squareCount++
+					}
+				}
+			}
+		}
+	}
+
+	return common.NewSolution(2, squareCount)
 }
 
 func parseForest(raw string) [][]rune {
@@ -54,4 +73,8 @@ func parseForest(raw string) [][]rune {
 		forest[i] = cols
 	}
 	return forest
+}
+
+func isSquare(tr, tl, bl, br rune) bool {
+	return tl == TREE && tr == TREE && bl == TREE && br == TREE
 }
